@@ -1,9 +1,9 @@
 #wrap {}
 /* ==================================== 1행 */
-#wrap .row1 {background-image:url(../images/bg_1.png); height: 900px;}
+#wrap .row1 {background-image:url(../images/bg_1.png);}
 #wrap .row1::after {
     content:''; display:block;
-    width:100%; height:900px;
+    width:100%; height:100vh;
     background:linear-gradient(transparent, rgba(0,0,0,0.8));
     position:absolute; left:0; top:0;
     z-index:100;/* position 선택속성 */
@@ -37,7 +37,7 @@
     gap:5px;
     justify-content: center;
     align-items: center;
-    margin-left:800px;
+    float:right;
 }
 #wrap .row1 #visual .sponsor_question_btn img {}
 #wrap .row1 #visual .sponsor_question_btn span {
@@ -52,7 +52,7 @@
     height: max-content; padding-bottom:149px;
 }
 #wrap .row2 #quiz > * {/* border:1px solid red; */}
-#wrap .row2 #quiz .quiz_list {color:white; width: 592px;}
+#wrap .row2 #quiz .quiz_list {color:white;}
 #wrap .row2 #quiz .quiz_list > h2 {margin-bottom:33px;}
 #wrap .row2 #quiz .quiz_list > p {font-size:var(--size-btn20-m);margin-bottom:20px;}
 #wrap .row2 #quiz .quiz_list #quiz_frm {font-size:var(--size-btn20-m);}
@@ -79,49 +79,54 @@
     padding:15px 35px;
     width: 100%;
     border-radius: 42.5px;
+    line-height: var(--line150);
 }
 #wrap .row2 #quiz .quiz_current {padding-top:82px;}
 #wrap .row2 #quiz .quiz_current .status {
-    width:496px; height:210px; background:var(--color-white);
+    background:var(--color-white);
     border-radius:10px; overflow:hidden; float:right;
+    width:496px;
 }
-#wrap .row2 #quiz .quiz_current .status dt {
+#wrap .row2 #quiz .quiz_list > p {
     background:linear-gradient(90deg, var(--color-point-orange),var(--color-point-orange2));
     color:var(--color-white); display:flex; justify-content: center; align-items:center;
-    font-size:var(--size-btn26-t); padding:10px 0; line-height: var(--line150);
+    font-size:var(--size-btn26-t); padding-top:10px; line-height: var(--line150);
 } 
 #wrap .row2 #quiz .quiz_current .status dt img {} 
 #wrap .row2 #quiz .quiz_current .status dd {
     color:var(--color-black); font-size:var(--size-btn34-d);
-    padding-top:40px; display:flex; justify-content: center; align-items: flex-end;
+    padding:40px 0; display:flex; justify-content: center; align-items: flex-end;
 } 
-#wrap .row2 #quiz .quiz_current .status dd em {color:var(--color-point-orange); font-size:var(--size-title70-d);font-weight:var(--weight-bold);;} 
+#wrap .row2 #quiz .quiz_current .status dd em {color:var(--color-point-orange); font-size:var(--size-title70-d);font-weight:var(--weight-bold); } 
 #wrap .row2 #quiz .quiz_current .status dd span {margin-right:10px;color:var(--color-point-orange); font-weight:var(--weight-bold);} 
 #wrap .row2 #quiz .quiz_current > p {color:var(--color-white); margin-top:20px; display:inline-block; width:100%; text-align:right;} 
 /* ==================================== 3행 스토리 */
-#wrap .row3 {background-image:url(../images/bg__3.png); height: 1100px;}
+#wrap .row3 {background-image:url(../images/bg__3.png); height: 1335px;}/* ============================== */
 #wrap .row3 #story {text-align: center;}
 #wrap .row3 #story > h2 {}
 #wrap .row3 #story iframe {
-    width: 1000px; height: 600px;
-    margin:51px;
+    margin:51px 0;
+    height: 600px;
+    width: 100%
 }
 #wrap .row3 #story > a {}
 #wrap .row3 #story > a span {}
 #wrap .row3 #story > a img {}
 /* ==================================== 4행 메세지1 */
-#wrap .row4 {background-image:url(../images/bg_4.png); height: 1335px;}
+#wrap .row4 {background-image:url(../images/bg_4.png); height: max-content; padding-bottom:67px;} /* ====================== */
 #wrap .row4 #wwf_msg1 {color:var(--color-white);}
-#wrap .row4 #wwf_msg1 > h2 {text-align: left; margin-bottom:100px;}
+#wrap .row4 #wwf_msg1 > h2 {text-align: left;}    #wrap .row3 {height: 1100px;}
+
 #wrap .row4 #wwf_msg1 > h2 strong {background-color:var(--color-white); color:var(--color-black); font-weight: var(--weight-medium);}
 #wrap .row4 #wwf_msg1 > p {
     font-size:var(--size-main-title34-m); font-weight: var(--weight-semibold);
     line-height: var(--line150);
-    margin-bottom:100px;
+    margin:100px 0;
 }
-#wrap .row4 #wwf_msg1 > p img{width: auto; height: 500px;}
+#wrap .row4 #wwf_msg1 > p:nth-child(3) {margin:0 auto;height:500; overflow:hidden; }
+#wrap .row4 #wwf_msg1 > p img{height: 100%; background-position:center;}
 /* ==================================== 5행 메세지2 */
-#wrap .row5 {background-color:var(--color-gray-f5); height: 1144px;}
+#wrap .row5 {background-color:var(--color-gray-f5); /* height: 1144px; */}/* ========================= */
 #wrap .row5 #wwf_msg2 {text-align: center;}
 #wrap .row5 #wwf_msg2 > h3 {
     font-size:var(--size-content55-d); font-weight: var(--weight-medium);
@@ -132,16 +137,19 @@
     font-size: var(--size-btn20-m);
 }
 #wrap .row5 #wwf_msg2 .card {
-    display:flex;
-    flex-flow:row nowrap;
+    display:grid; 
+    grid-template-columns:repeat(3, 1fr); gap:10px
 }
 #wrap .row5 #wwf_msg2 .card > .card1,
 #wrap .row5 #wwf_msg2 .card > .card2,
-#wrap .row5 #wwf_msg2 .card > .card3 {width: 400px; height: 570px; background-color: var(--color-white);}
+#wrap .row5 #wwf_msg2 .card > .card3 {
+    max-height: 570px; background-color: var(--color-white);
+}
 #wrap .row5 #wwf_msg2 .card > .card1 {}
 #wrap .row5 #wwf_msg2 .card .card_image {
     padding-top:50px;
     position:relative;
+    height: 320px
 }
 #wrap .row5 #wwf_msg2 .card .card_image::after {
     content:''; display:block;
@@ -160,24 +168,36 @@
     position:relative; z-index:301;
 } 
 #wrap .row5 #wwf_msg2 .card .card_coment {padding:30px 20px;}
-#wrap .row5 #wwf_msg2 .card .card_coment p {font-size:var(--size-btn20-m); line-height: var(--line150);}
+#wrap .row5 #wwf_msg2 .card .card_coment p {
+    font-size:var(--size-btn20-m); 
+    line-height: var(--line150);
+    /* 말줄임(...) 처리 */
+    overflow:hidden;
+    display:-webkit-box; /* 브라우저엔진 -wedkit- */
+    -webkit-line-clamp:4; /* 몇줄 초과시 말줄임처리 */
+    -webkit-box-orient: vertical; /* 글 방향 */
+    text-overflow: ellipsis; /* 말줄임 속성 */
+}
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_image {
     background-image:url(../images/card1_image.png);
-    height: 320px
 }
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_image dt {}
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_image dt em {}
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_image dd {}
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_coment p {}
-#wrap .row5 #wwf_msg2 .card > .card2 {margin:0 25px;}
-#wrap .row5 #wwf_msg2 .card > .card2 > .card_image {height: 320px;background-image:url(../images/card2_image.png)}
+#wrap .row5 #wwf_msg2 .card > .card2 {}
+#wrap .row5 #wwf_msg2 .card > .card2 > .card_image {
+    background-image:url(../images/card2_image.png)
+}
 #wrap .row5 #wwf_msg2 .card > .card2 > .card_image dt {}
 #wrap .row5 #wwf_msg2 .card > .card2 > .card_image dt em {}
 #wrap .row5 #wwf_msg2 .card > .card2 > .card_image dd {}
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_coment {}
 #wrap .row5 #wwf_msg2 .card > .card1 > .card_coment p {}
 #wrap .row5 #wwf_msg2 .card > .card3 {}
-#wrap .row5 #wwf_msg2 .card > .card3 > .card_image {height: 320px;background-image:url(../images/card3_image.png)}
+#wrap .row5 #wwf_msg2 .card > .card3 > .card_image {
+    background-image:url(../images/card3_image.png)
+}
 #wrap .row5 #wwf_msg2 .card > .card3 > .card_image dt {}
 #wrap .row5 #wwf_msg2 .card > .card3 > .card_image dt em {}
 #wrap .row5 #wwf_msg2 .card > .card3 > .card_image dd {}

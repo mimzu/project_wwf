@@ -37,21 +37,24 @@
     background-repeat: no-repeat;
     background-size:cover;
     background-position:center;
+    height: 100vh;
 }
 #wrap .bg .container {
+    /* background-color:rgba(255,255,0,0.1); */
     max-width: 1250px; min-width: 320px;
     margin:0 auto;
     padding:150px 0 0;
-    /* background:rgba(255, 255, 0, 0.3); 테스트용 */
+    height: max-content;
 }
 #wrap .bg .container .sponsor_btn {
     background:linear-gradient(90deg, var(--color-point-orange), var(--color-point-orange2));
-    width: 409px; height: 71px;
     border-radius:50px; font-size:var(--size-btn34-d);
     font-weight: var(--weight-bold);
     display:flex; flex-flow:row nowrap; justify-content: center; align-items: center;
     margin:0 auto;
     color:var(--color-white);
+    padding: 10px 0;
+    width: 394px;
 }
 #wrap .bg .container .sponsor_btn img {margin-left:10px;}
 #wrap .bg .container h2 {
@@ -63,4 +66,8 @@
 #wrap .bg .container h2+p {
     font-size:var(--main-content20-d);
     line-height: var(--line150);
+/*     width:300px;
+	white-space:nowrap; */ /* 한줄 처리 */
+/* 	overflow:hidden;
+	text-overflow:ellipsis */ /* 설정한 width 기준 영역을 나간 글자를 말줄임처리하기 */
 }
